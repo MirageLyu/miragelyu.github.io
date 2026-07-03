@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../../components/PostCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime(),
+);
+---
+
+<BaseLayout title="Posts" description="All technical notes and deep dives.">
+  <section class="hero site-shell">
+    <p class="eyebrow">$ ls ./posts</p>
+    <h1>Posts</h1>
+    <p class="subtitle">所有文章都通过结构化 metadata 维护，方便后续自动生成列表、标签、系列和 RSS。</p>
+  </section>
+
+  <section class="section site-shell grid">
+    {posts.map((post) => <PostCard post={post} />)}
+  </section>
+</BaseLayout>

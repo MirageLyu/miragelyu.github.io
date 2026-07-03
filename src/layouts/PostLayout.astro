@@ -1,0 +1,47 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  publishedAt: string;
+  updatedAt?: string;
+  tags: string[];
+  heroCommand?: string;
+  styles?: string;
+}
+
+const { title, description, publishedAt, updatedAt, tags, heroCommand = 'open ./post', styles = '' } = Astro.props;
+const published = new Date(publishedAt).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+const updated = updatedAt ? new Date(updatedAt).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
+---
+
+<BaseLayout title={title} description={description} bodyClass="post-page">
+  {styles && <style set:html={styles} />}
+  <div class="site-shell">
+    <a class="back-link" href="/posts/">← cd ../posts</a>
+    <article class="article-shell">
+      <header class="article-hero">
+        <div class="terminal-card" style="margin-bottom: 22px;">
+          <div class="terminal-card__bar">
+            <span>post-session</span>
+            <span>● rendered</span>
+          </div>
+          <div class="terminal-card__body">
+            <div><span class="prompt">$</span> {heroCommand}</div>
+            <div class="terminal-muted">loading metadata · static html · github pages</div>
+          </div>
+        </div>
+        <p class="eyebrow">{published}{updated && ` · updated ${updated}`}</p>
+        <h1>{title}</h1>
+        <p class="subtitle">{description}</p>
+        <div class="tags">
+          {tags.map((tag) => <span class="tag">#{tag}</span>)}
+        </div>
+      </header>
+      <div class="article-content-wrap">
+        <slot />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
