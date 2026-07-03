@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const date = new Date(post.data.publishedAt).toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+---
+
+<a class="post-card" href={`/posts/${post.id}/`}>
+  <div class="meta-row">
+    <span class="chip">{date}</span>
+    {post.data.series && <span class="chip">{post.data.series}</span>}
+    {post.data.featured && <span class="chip">featured</span>}
+  </div>
+  <h3>{post.data.title}</h3>
+  <p>{post.data.description}</p>
+  <div class="tags">
+    {post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}
+  </div>
+</a>

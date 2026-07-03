@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="About this agent-maintained technical blog.">
+  <section class="hero site-shell">
+    <p class="eyebrow">$ cat ./about</p>
+    <h1>Agent-maintained technical notes.</h1>
+    <p class="subtitle">这个博客面向长期维护：人负责方向和判断，Agent 负责把内容结构化、主题统一、构建验证和部署产物保持干净。</p>
+  </section>
+
+  <section class="section site-shell grid grid--2">
+    <div class="panel">
+      <h2>What goes here</h2>
+      <p>Claude API、Tool Use、Agent systems、工程工具链、架构图解，以及值得沉淀为长文的实践笔记。</p>
+    </div>
+    <div class="terminal-card">
+      <div class="terminal-card__bar"><span>maintenance contract</span><span>● agent-ready</span></div>
+      <div class="terminal-card__body">
+        <p><span class="prompt">$</span> add-post --source ./draft.html</p>
+        <p class="terminal-muted">1. update content metadata</p>
+        <p class="terminal-muted">2. preserve rich HTML when useful</p>
+        <p class="terminal-muted">3. run npm run build</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

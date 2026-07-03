@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../components/PostCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime(),
+);
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+---
+
+<BaseLayout title={site.title} description={site.description}>
+  <section class="hero site-shell">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">$ whoami · agent builder notes</p>
+        <h1>Light terminal notes for systems that use tools.</h1>
+        <p class="subtitle">米黄色纸张底色里的技术笔记：Claude API、Tool Use、Agent harness、工程系统和那些值得画图讲清楚的东西。</p>
+        <div class="button-row">
+          <a class="button" href="/posts/">cat ./posts</a>
+          <a class="button button--ghost" href="/about/">read ./about</a>
+        </div>
+      </div>
+      <div class="terminal-card">
+        <div class="terminal-card__bar">
+          <span>~/miragelyu.dev</span>
+          <span>● online</span>
+        </div>
+        <div class="terminal-card__body">
+          <p><span class="prompt">$</span> grep -R "agentic systems" posts/</p>
+          <p class="terminal-muted">01 // Programmatic Tool Calling 深度图解</p>
+          <p class="terminal-muted">02 // more notes loading...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section site-shell">
+    <p class="kicker">featured</p>
+    {featured && <PostCard post={featured} />}
+  </section>
+
+  <section class="section site-shell grid grid--3">
+    <div class="panel">
+      <p class="kicker">Essays</p>
+      <h3>长文优先</h3>
+      <p>为深度技术文章设计，保留目录、图解、代码块和可读排版。</p>
+    </div>
+    <div class="panel">
+      <p class="kicker">Lab</p>
+      <h3>实验记录</h3>
+      <p>后续可以扩展 Agent 实验、工具链评测、架构草图和踩坑笔记。</p>
+    </div>
+    <div class="panel">
+      <p class="kicker">Index</p>
+      <h3>Agent 友好维护</h3>
+      <p>文章元数据结构化，主题样式集中，新增内容不需要手工改一堆页面。</p>
+    </div>
+  </section>
+</BaseLayout>

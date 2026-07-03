@@ -1,0 +1,12 @@
+{
+  "title": "Programmatic Tool Calling 深度图解",
+  "description": "一篇面向工程师的中文深度图解：解释 Programmatic Tool Calling 如何把多步工具编排、大结果过滤、fan-out/fan-in 留在 code execution 程序层。",
+  "publishedAt": "2026-07-02",
+  "updatedAt": "2026-07-02",
+  "tags": ["Claude API", "Tool Use", "Programmatic Tool Calling", "Agent Systems"],
+  "series": "Claude 工具调用",
+  "kind": "html",
+  "htmlSource": "programmatic-tool-calling-deep-dive.html",
+  "heroCommand": "open ./posts/programmatic-tool-calling-deep-dive",
+  "featured": true
+}
