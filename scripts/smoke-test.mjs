@@ -33,6 +33,25 @@ for (const check of checks) {
   }
 }
 
+const richPostPath = 'dist/posts/programmatic-tool-calling-deep-dive/index.html';
+if (existsSync(richPostPath)) {
+  const text = readFileSync(richPostPath, 'utf8');
+  const inlineStyle = text.match(/<main>\s*<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
+  const globalSelectors = [':root', 'html', 'body', 'a', 'h1', '.nav', '.tag', '.subtitle', '.hero', 'table', 'pre', 'code'];
+
+  for (const selector of globalSelectors) {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const selectorPattern = new RegExp(`(^|[},])\\s*${escaped}(?=[\\s,{.:#>\\[])`);
+    if (selectorPattern.test(inlineStyle)) {
+      failures.push(`${richPostPath} rich-post stylesheet leaks global selector ${selector}`);
+    }
+  }
+
+  if (!inlineStyle.includes('.rich-html-post .nav')) {
+    failures.push(`${richPostPath} rich-post stylesheet does not scope article nav styles`);
+  }
+}
+
 if (failures.length > 0) {
   console.error(failures.join('\n'));
   process.exit(1);
